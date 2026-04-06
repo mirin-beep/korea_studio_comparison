@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>韓国 3Dモーションキャプチャスタジオ比較表</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f5fb;
+    --surface: #ffffff;
+    --surface2: #eef0f9;
+    --border: #d5d8ee;
+    --border2: #c2c6e2;
+    --accent: #d63031;
+    --accent-light: #fff0f0;
+    --text: #1a1b2e;
+    --text-muted: #4a4b6a;
+    --text-dim: #8889aa;
+    --green: #16a34a;
+    --green-bg: #f0fdf4;
+    --green-border: #bbf7d0;
+    --yellow: #854d0e;
+    --yellow-bg: #fefce8;
+    --yellow-border: #fde68a;
+    --orange: #c2410c;
+    --orange-bg: #fff7ed;
+    --blue: #1d4ed8;
+    --blue-bg: #eff6ff;
+    --header-bg: #1a1020;
+    --korea-red: #cd2e3a;
+    --korea-blue: #003478;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Noto Sans JP', 'Noto Sans KR', sans-serif; font-size: 13px; line-height: 1.6; min-height: 100vh; }
+
+  .header { background: var(--header-bg); padding: 18px 28px; display: flex; align-items: center; gap: 14px; border-bottom: 3px solid var(--korea-red); position: relative; overflow: hidden; }
+  .header::before { content: '🇰🇷'; position: absolute; right: 28px; font-size: 48px; opacity: 0.15; }
+  .header h1 { font-family: 'Space Mono', monospace; font-size: 15px; font-weight: 700; color: #fff; letter-spacing: 0.06em; }
+  .header h1 span { color: #ff9999; }
+  .header .tag { font-size: 10px; font-family: 'Space Mono', monospace; background: var(--korea-red); color: #fff; padding: 3px 10px; border-radius: 20px; }
+  .header .tag2 { font-size: 10px; font-family: 'Space Mono', monospace; background: var(--korea-blue); color: #fff; padding: 3px 10px; border-radius: 20px; }
+  .header .count { margin-left: auto; font-family: 'Space Mono', monospace; font-size: 11px; color: #a0a0c0; }
+
+  .notice { background: #fff8e1; border-left: 4px solid #f59e0b; padding: 10px 28px; font-size: 12px; color: #78350f; line-height: 1.7; }
+
+  .top-tabs { background: var(--surface); border-bottom: 2px solid var(--border); display: flex; gap: 0; padding: 0 28px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+  .top-tab { padding: 13px 22px; font-size: 13px; font-weight: 700; font-family: 'Noto Sans JP', sans-serif; cursor: pointer; border: none; background: none; color: var(--text-muted); border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.15s; white-space: nowrap; }
+  .top-tab:hover { color: var(--korea-red); }
+  .top-tab.active { color: var(--korea-red); border-bottom-color: var(--korea-red); }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .legend { display: flex; gap: 20px; padding: 8px 28px; background: var(--surface2); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .dot-green { background: var(--green); }
+  .dot-yellow { background: #f59e0b; }
+  .dot-muted { background: #c5c7d8; }
+
+  .table-wrap { overflow-x: auto; padding: 20px 28px 32px; }
+  table { border-collapse: collapse; width: 100%; min-width: 1500px; background: var(--surface); border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.05); border: 1px solid var(--border); }
+  thead th { background: #1a1020; color: #d0d0f0; font-family: 'Space Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; padding: 11px 13px; border-bottom: 2px solid var(--korea-red); border-right: 1px solid #3d3e5a; white-space: nowrap; text-align: left; }
+  thead th.col-price { min-width: 240px; }
+  thead th:first-child { position: sticky; left: 0; z-index: 10; background: #130c1a; min-width: 175px; border-right: 2px solid var(--korea-red); }
+  tbody tr { border-bottom: 1px solid var(--border); transition: background 0.1s; }
+  tbody tr:hover { background: #fdf8f8; }
+  tbody td { padding: 12px 13px; border-right: 1px solid var(--border); vertical-align: top; font-size: 12.5px; line-height: 1.55; color: var(--text); }
+  tbody td:first-child { position: sticky; left: 0; z-index: 5; background: var(--surface); font-weight: 700; font-size: 13px; min-width: 175px; border-right: 2px solid var(--border2); }
+  tbody tr:hover td:first-child { background: #fdf8f8; }
+  .group-row td { background: #f5eef0 !important; color: var(--korea-red); font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; padding: 7px 13px; font-weight: 700; border-bottom: 1px solid var(--border2); }
+  .group-row td:first-child { background: #eedee2 !important; border-right: 2px solid var(--border2); }
+
+  .studio-name { color: var(--text); display: block; margin-bottom: 2px; line-height: 1.4; }
+  .studio-kr { color: var(--text-muted); font-family: 'Noto Sans KR', sans-serif; font-size: 11px; font-weight: 500; display: block; margin-bottom: 3px; }
+  .studio-sub { color: var(--text-muted); font-weight: 400; font-size: 11px; }
+  .studio-url { font-size: 10px; color: var(--korea-blue); text-decoration: none; font-family: 'Space Mono', monospace; display: inline-block; margin-top: 2px; }
+  .studio-url:hover { text-decoration: underline; }
+  .studio-addr { font-size: 10.5px; color: var(--text-muted); display: block; margin-top: 3px; }
+  .studio-station { font-size: 10px; color: var(--text-dim); display: block; }
+
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 10.5px; font-weight: 700; margin: 2px 2px 2px 0; white-space: nowrap; border: 1px solid transparent; }
+  .badge-red { background: #fff0f0; color: var(--korea-red); border-color: #ffc5c5; }
+  .badge-blue { background: var(--blue-bg); color: var(--korea-blue); border-color: #bfdbfe; }
+  .badge-green { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+  .badge-orange { background: var(--orange-bg); color: var(--orange); border-color: #fed7aa; }
+  .badge-purple { background: #f5f0ff; color: #6b21a8; border-color: #d8b4fe; }
+  .badge-yellow { background: var(--yellow-bg); color: var(--yellow); border-color: var(--yellow-border); }
+  .badge-gray { background: #f3f4f6; color: #4b5563; border-color: #d1d5db; }
+
+  .check { color: var(--green); font-weight: 700; font-size: 14px; }
+  .partial { color: #d97706; font-weight: 700; font-size: 14px; }
+  .unknown { color: #c5c7d8; font-size: 13px; }
+
+  .price-main { color: var(--text); font-weight: 700; font-size: 13px; display: block; }
+  .price-sub { color: var(--text-muted); font-size: 11px; display: block; margin-top: 2px; }
+  .price-req { color: #d97706; font-weight: 700; font-size: 12px; }
+  .price-krw { font-family: 'Space Mono', monospace; color: var(--korea-red); font-weight: 700; }
+  .price-jpy { font-size: 10.5px; color: var(--text-muted); display: block; margin-top: 1px; }
+  .camera-count { color: var(--korea-blue); font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; display: block; margin-bottom: 3px; }
+  .note { font-size: 11px; color: var(--text-muted); display: block; margin-top: 2px; line-height: 1.5; }
+  .location-tag { display: inline-block; background: var(--surface2); border: 1px solid var(--border2); border-radius: 4px; padding: 2px 8px; font-size: 11.5px; color: var(--text-muted); font-weight: 500; }
+
+  .price-section { padding: 20px 28px 32px; }
+  .price-section-title { font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 14px; }
+  .price-subtabs { display: flex; gap: 4px; margin-bottom: 0; }
+  .price-tab { padding: 9px 22px; font-size: 12px; font-weight: 700; font-family: 'Noto Sans JP', sans-serif; cursor: pointer; border: 1.5px solid var(--border2); background: var(--surface2); color: var(--text-muted); border-radius: 8px 8px 0 0; border-bottom: none; transition: all 0.15s; white-space: nowrap; }
+  .price-tab.active { background: var(--surface); color: var(--korea-red); border-color: var(--korea-red); position: relative; z-index: 1; }
+  .price-note { background: #fff8e1; border: 1px solid #fde68a; padding: 8px 20px; font-size: 11px; color: #78350f; line-height: 1.6; }
+  .price-table-box { background: var(--surface); border: 1.5px solid var(--border2); border-top: 2px solid var(--korea-red); border-radius: 0 8px 8px 8px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+  .price-panel { display: none; overflow-x: auto; }
+  .price-panel.active { display: block; }
+
+  .ptable { width: 100%; border-collapse: collapse; min-width: 800px; }
+  .ptable thead th { background: #f0f1f8; color: var(--text-muted); font-family: 'Space Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 10px 16px; border-bottom: 2px solid var(--border2); border-right: 1px solid var(--border); text-align: left; white-space: nowrap; }
+  .ptable thead th:first-child { min-width: 175px; border-right: 2px solid var(--border2); position: sticky; left: 0; background: #f0f1f8; }
+  .ptable thead th.col-amt { min-width: 230px; }
+  .ptable tbody tr { border-bottom: 1px solid var(--border); }
+  .ptable tbody tr:last-child { border-bottom: none; }
+  .ptable tbody tr:hover { background: #fdf8f8; }
+  .ptable tbody td { padding: 11px 16px; border-right: 1px solid var(--border); vertical-align: middle; color: var(--text); font-size: 12.5px; }
+  .ptable tbody td:first-child { font-weight: 700; border-right: 2px solid var(--border2); position: sticky; left: 0; background: var(--surface); }
+  .ptable tbody tr:hover td:first-child { background: #fdf8f8; }
+
+  .rank-1 { background: linear-gradient(90deg, #fff0f0 0%, transparent 55%); }
+  .rank-1 td:first-child { border-left: 4px solid var(--korea-red); }
+  .rank-2 { background: linear-gradient(90deg, #f0fdf4 0%, transparent 55%); }
+  .rank-2 td:first-child { border-left: 4px solid #86efac; }
+  .rank-3 { background: linear-gradient(90deg, #eff6ff 0%, transparent 55%); }
+  .rank-3 td:first-child { border-left: 4px solid #93c5fd; }
+
+  .amt { font-family: 'Space Mono', monospace; font-size: 14px; font-weight: 700; color: var(--text); display: block; }
+  .amt-krw { color: var(--korea-red); }
+  .amt-jpy { font-size: 11px; color: var(--text-muted); display: block; margin-top: 2px; }
+  .amt-sub { font-size: 11px; color: var(--text-muted); display: block; margin-top: 2px; }
+  .amt-req { font-size: 12px; color: #d97706; font-weight: 700; }
+
+  .tag-cheap { display: inline-block; background: #f0fdf4; border: 1px solid #86efac; color: #16a34a; border-radius: 3px; padding: 1px 6px; font-size: 10px; font-weight: 700; margin-left: 4px; }
+  .tag-mid { display: inline-block; background: var(--blue-bg); border: 1px solid #93c5fd; color: var(--blue); border-radius: 3px; padding: 1px 6px; font-size: 10px; font-weight: 700; margin-left: 4px; }
+  .tag-high { display: inline-block; background: var(--orange-bg); border: 1px solid #fdba74; color: var(--orange); border-radius: 3px; padding: 1px 6px; font-size: 10px; font-weight: 700; margin-left: 4px; }
+
+  .bar-wrap { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
+  .bar { height: 6px; border-radius: 3px; background: var(--korea-red); opacity: 0.65; min-width: 4px; }
+  .bar-label { font-size: 10px; color: var(--text-dim); }
+
+  .guide { margin: 0 28px 40px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+  .guide-header { background: #1a1020; color: #d0d0f0; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding: 12px 20px; font-weight: 700; border-bottom: 2px solid var(--korea-red); }
+  .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1px; background: var(--border); }
+  .guide-card { background: var(--surface); padding: 18px 20px; }
+  .guide-card-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .guide-card-title .icon { width: 6px; height: 20px; border-radius: 3px; flex-shrink: 0; }
+  .guide-card p { font-size: 12px; color: var(--text-muted); line-height: 1.75; }
+  .guide-card b { color: var(--text); font-weight: 700; }
+
+  .footer { padding: 20px 28px 40px; color: var(--text-dim); font-size: 11.5px; line-height: 1.9; border-top: 1px solid var(--border); }
+  .footer strong { color: var(--text-muted); font-weight: 700; }
+
+  ::-webkit-scrollbar { width: 7px; height: 7px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--korea-red); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🇰🇷 韓国 3D MoCap Studio <span>Comparison</span></h1>
+  <span class="tag">한국</span>
+  <span class="tag2">2026年4月</span>
+  <span class="count">6 studios</span>
+</div>
+
+<div class="notice">
+  ⚠ <strong>為替レートについて：</strong>円換算は1KRW ≒ 0.11円（2026年4月参考値）での試算です。
+  日本からの遠征利用を検討する場合は<strong>交通費・宿泊費も含めたトータルコスト</strong>でご検討ください。
+</div>
+
+<div class="top-tabs">
+  <button class="top-tab active" onclick="showSection(this,'sec-table')">📋 スタジオ一覧</button>
+  <button class="top-tab" onclick="showSection(this,'sec-price')">💴 料金比較</button>
+  <button class="top-tab" onclick="showSection(this,'sec-guide')">💡 選び方ガイド</button>
+</div>
+
+<!-- ===== 一覧表 ===== -->
+<div class="section active" id="sec-table">
+  <div class="legend">
+    <div class="legend-item"><span class="dot dot-green"></span>◎ 対応・あり</div>
+    <div class="legend-item"><span class="dot dot-yellow"></span>△ 条件付き・要確認</div>
+    <div class="legend-item"><span class="dot dot-muted"></span>— 情報なし（要問合せ）</div>
+  </div>
+  <div class="table-wrap">
+  <table>
+  <thead>
+  <tr>
+    <th>スタジオ名</th>
+    <th>所在地</th>
+    <th class="col-price">料金目安（KRW / 円換算参考）</th>
+    <th>MoCap機材</th>
+    <th>スタジオ広さ</th>
+    <th>2人収録</th>
+    <th>指トラッキング</th>
+    <th>フェイシャル</th>
+    <th>最大人数</th>
+    <th>3Dライブ配信</th>
+    <th>個人利用</th>
+    <th>日本語対応</th>
+    <th>特筆ポイント</th>
+  </tr>
+  </thead>
+  <tbody>
+
+  <tr class="group-row"><td colspan="13">── 서울 / ソウル ──────────────────────────────────────────────</td></tr>
+
+  <tr>
+    <td>
+      <span class="studio-name">V-llage Virtual Studio</span>
+      <span class="studio-kr">브이리지 버츄얼 스튜디오</span>
+      <span class="studio-sub">DEVMATE 子会社</span>
+      <a class="studio-url" href="https://studio.v-llage.com/" target="_blank">studio.v-llage.com ↗</a>
+      <span class="studio-addr">ソウル市内（住所非公開）</span>
+    </td>
+    <td><span class="location-tag">ソウル（非公開）</span></td>
+    <td>
+      <span class="price-req">要問い合わせ（국내 최저가）</span>
+      <span class="price-sub">「国内最低価格」を謳う</span>
+      <span class="price-sub">1対1カスタムコンサルティング対応</span>
+    </td>
+    <td>
+      <span class="camera-count">OptiTrack Prime（光学式）</span>
+      <span class="note">BVH / FBX形式で納品</span>
+    </td>
+    <td><span class="note">詳細不明</span></td>
+    <td><span class="check">◎</span></td>
+    <td><span class="unknown">—</span></td>
+    <td><span class="unknown">—</span></td>
+    <td><span class="unknown">—</span></td>
+    <td><span class="check">◎</span><span class="note">バーチャルライブコンサート対応</span></td>
+    <td><span class="check">◎</span></td>
+    <td><span class="unknown">—</span></td>
+    <td>
+      <span class="badge badge-green">国内最低価格を標榜</span>
+      <span class="badge badge-blue">VTuberプロダクション運営</span>
+      <span class="note">バーチャルアイドル「브이리지」のメインスタジオ。後補正無料A/S。アクター手配・小道具・ディレクティングも対応</span>
+    </td>
+  </tr>
+
+  <tr>
+    <td>
+      <span class="studio-name">EMP Emotion Capture</span>
+      <span class="studio-kr">이엠피 이모션캡쳐</span>
+      <a class="studio-url" href="https://www.empemotion.com/vtuber" target="_blank">empemotion.com ↗</a>
+      <span class="studio-addr">ソウル 江南区</span>
+    </td>
+    <td><span class="location-tag">ソウル・江南</span></td>
+    <td>
+      <span class="price-req">要問い合わせ</span>
+      <span class="price-sub">VTuber向け：3Dキャラ制作・MoCap・UE開発・ライブ配信パッケージ</span>
+    </td>
+    <td>
+      <span class="camera-count">OptiTrack（高エンド・3世代）</span>
+      <span class="note">ノイズ90%削減の最新システム</span>
+      <span class="note">NC・넥슨・네오위즈等ゲーム会社出身のアニメーター</span>
+    </td>
+    <td><span class="note">詳細はサイト参照</span></td>
+    <td><span class="check">◎</span></td>
+    <td><span class="check">◎</span></td>
+    <td><span class="check">◎</span></td>
+    <td><span class="unknown">—</span></td>
+    <td><span class="check">◎</span><span class="note">Unreal Engineライブ配信</span></td>
+    <td><span class="check">◎</span></td>
+    <td><span class="unknown">—</span></td>
+    <td>
+      <span class="badge badge-red">韓国国内1位 3Dデジタルデータ企業</span>
+      <span class="badge badge-purple">ゲーム会社出身プロアニメーター</span>
+      <span class="note">2018年設立。「感情まで込めたEmotion Capture」が特徴。VTuberフルパッケージ（3Dモデル〜配信）対応</span>
+    </td>
+  </tr>
+
+  <tr>
+    <td>
+      <span class="studio-name">V.SPACE（ブイスペース）</span>
+      <span class="studio-kr">브이스페이스</span>
+      <span class="studio-sub">VSPN Korea運営</span>
+      <a class="studio-url" href="https://www.v-space.kr/" target="_blank">v-space.kr ↗</a>
+      <span class="studio-addr">ソウル 中区 乙支路264 9F</span>
+      <span class="studio-station">東大門歴史文化公園駅 12番出口すぐ</span>
+    </td>
+    <td><span class="location-tag">ソウル・東大門</span></td>
+    <td>
+      <span class="price-req">要問い合わせ（합리적 가격）</span>
+      <span class="price-sub">「合理的な価格」と記載</span>
+    </td>
+    <td>
+      <span class="camera-count">詳細不明（XR対応）</span>
+      <span class="note">大型LEDウォール完備</span>
+      <span class="note">XR（VR+AR）スタジオ対応</span>
+    </td>
+    <td><span class="note">400坪以上（≈1,320㎡）</span></td>
+    <td><span class="check">◎</span></td>
+    <td><span class="unknown">—</span></td>
+    <td><span class="unknown">—</span></td>
+    <td><span class="badge badge-green">最大300名（観客席）</span></td>
+    <td><span class="check">◎</span><span class="note">ライブ・XR配信</span></td>
+    <td><span class="partial">△</span><span class="note">主に法人・大型イベント向け</span></td>
+    <td><span class="unknown">—</span></td>
+    <td>
+      <span class="badge badge-blue">アジア最大e-スポーツ制作会社運営</span>
+      <span class="badge badge-orange">DDP絶景テラス付き・交通至便</span>
+      <span class="note">会議室・待機室・メイクルーム完備。XRスタジオとして変身可能。VTuber向けMoCap専用ではないため要確認</span>
+    </td>
+  </tr>
+
+  <tr>
+    <td>
+      <span class="studio-name">lumiflo（ルミフロ）</span>
+      <span class="studio-kr">실감콘텐츠 버츄얼아이돌 루미플로</span>
+      <a class="studio-url" href="https://www.lumiflo.kr/mocapstudio_service" target="_blank">lumiflo.kr ↗</a>
+      <span class="studio-addr">韓国（詳細はサイト参照）</span>
+    </td>
+    <td><span class="location-tag">韓国（詳細不明）</span></td>
+    <td>
+      <span class="price-req">要問い合わせ</span>
+      <span class="price-sub">Basicモーションキャプチャー / フルパフォーマンスMoCap（UE対応）</span>
+      <span class="price-sub">後補正・追加作業は別途相談</span>
+    </td>
+    <td>
+      <span class="camera-count">OptiTrack PrimeX22</span>
+      <span class="note">Motive 3.1 / 4Kリファレンスカメラ</span>
+      <span class="note">10Gネットワーク / VCS（Virtual Camera System）</span>
+      <span class="note">UE LiveLink / リモートMoCap対応</span>
+    </td>
+    <td><span class="note">スタジオ 83.16㎡ / オフィス 36.4㎡</span></td>
+    <td><span class="check">◎</span></td>
+    <td><span class="check">◎</span><span class="note">ハンドキャプチャー対応</span></td>
+    <td><span class="check">◎</span><span class="note">フェイシャルキャプチャー対応</span></td>
+    <td><span class="badge badge-green">4名同時</span></td>
+    <td><span class="check">◎</span><span class="note">UEベースのリアルタイムライブ配信</span></td>
+    <td><span class="check">◎</span></td>
+    <td><span class="unknown">—</span></td>
+    <td>
+      <span class="badge badge-purple">PrimeX22（最新ミドルレンジ）採用</span>
+      <span class="badge badge-blue">バーチャルアイドル・UEプリビズ特化</span>
+      <span class="note">10G回線でリモートMoCap対応。フルパフォーマンスキャプチャーはUEプロジェクト事前セットアップが必要</span>
+    </td>
+  </tr>
+
+  <tr class="group-row"><td colspan="13">── 인천 / 仁川 ──────────────────────────────────────────────</td></tr>
+
+  <tr>
+    <td>
+      <span class="studio-name">Mingle Studio（ミングルスタジオ）</span>
+      <span class="studio-kr">밍글 스튜디오</span>
+      <a class="studio-url" href="https://minglestudio.co.kr/" target="_blank">minglestudio.co.kr ↗</a>
+      <span class="studio-addr">仁川テクノバレー</span>
+      <span class="studio-station">仁川（ソウルから地下鉄約40分）</span>
+    </td>
+    <td><span class="location-tag">仁川テクノバレー</span></td>
+    <td>
+      <span class="price-main"><span class="price-krw">₩120,000〜₩160,000 / h</span></span>
+      <span class="price-jpy">→ 約¥13,200〜¥17,600 / h（参考）</span>
+      <span class="price-sub">1名 通常₩150,000 → 20%OFF ₩120,000/h</span>
+      <span class="price-sub">2名 通常₩200,000 → 20%OFF ₩160,000/h</span>
+      <span class="price-sub">3〜4名 +₩80,000/名/h（通常₩100,000）</span>
+      <span class="price-sub">最低2時間〜 / 最大4名</span>
+      <span class="price-sub">ストリーミング6hパック ₩2,000,000（≒¥220,000）</span>
+    </td>
+    <td>
+      <span class="camera-count">OptiTrack 28〜30台</span>
+      <span class="note">キャプチャエリア 8m×7m</span>
+      <span class="note">全身・フェイシャルキャプチャー対応</span>
+      <span class="note">リアルタイムアバター録画</span>
+      <span class="note">専門オペレーター付き</span>
+    </td>
+    <td><span class="note">8m×7m</span></td>
+    <td><span class="check">◎</span><span class="note">2名プランあり（₩160,000/h）</span></td>
+    <td><span class="unknown">—</span></td>
+    <td><span class="check">◎</span><span class="note">フェイシャルキャプチャー対応</span></td>
+    <td><span class="badge badge-green">最大4名</span></td>
+    <td><span class="check">◎</span><span class="note">ストリーミングパックあり</span></td>
+    <td><span class="check">◎</span></td>
+    <td><span class="check">◎</span><span class="note">英語対応あり（英語版サイトあり）</span></td>
+    <td>
+      <span class="badge badge-red">仁川唯一のMoCap専門スタジオ（2025年設立）</span>
+      <span class="badge badge-green">20%割引適用中・料金が明確</span>
+      <span class="badge badge-blue">英語・韓国語対応</span>
+      <span class="note">準備30分は利用時間に含まれない。予約は利用希望日の2週間前推奨。スタジオ見学も相談可</span>
+    </td>
+  </tr>
+
+  <tr class="group-row"><td colspan="13">── 하남 / 河南（京畿道） ─────────────────────────────────────</td></tr>
+
+  <tr>
+    <td>
+      <span class="studio-name">VA STUDIO HANAM</span>
+      <span class="studio-kr">VA 스튜디오 하남</span>
+      <span class="studio-sub">VA Corporation × ARK Ventures</span>
+      <a class="studio-url" href="https://www.ark.ventures/casestudy-vastudio-hanam/" target="_blank">参考記事 ↗</a>
+      <span class="studio-addr">京畿道 河南市</span>
+    </td>
+    <td><span class="location-tag">河南（ソウル近郊）</span></td>
+    <td>
+      <span class="price-req">要問い合わせ（大規模・法人向け）</span>
+      <span class="price-sub">企画〜制作ワンストップ・予算に応じた対応</span>
+    </td>
+    <td>
+      <span class="camera-count">大型LEDウォール（韓国最大）</span>
+      <span class="note">総面積 11,265㎡（アジア最大級）</span>
+      <span class="note">ROE Visual LEDスクリーン</span>
+      <span class="note">Brompton Tessera SX40（4K）× 4台</span>
+      <span class="note">BlackTrax リアルタイムトラッキング</span>
+      <span class="note">disguise メディアサーバー</span>
+    </td>
+    <td><span class="note">総面積 11,265㎡ / 3スタジオ<br>StudioA 405㎡〜最大1,088㎡（360°LED）</span></td>
+    <td><span class="check">◎</span></td>
+    <td><span class="unknown">—</span></td>
+    <td><span class="unknown">—</span></td>
+    <td><span class="unknown">—</span></td>
+    <td><span class="check">◎</span><span class="note">XR配信・リアルタイムパフォーマンス</span></td>
+    <td><span class="partial">△</span><span class="note">主に法人・映画・ドラマ向け</span></td>
+    <td><span class="unknown">—</span></td>
+    <td>
+      <span class="badge badge-red">アジア最大級バーチャルプロダクション</span>
+      <span class="badge badge-orange">韓国最大LEDウォール・ICVFX特化</span>
+      <span class="note">映画・ドラマ・CM・ゲーム・XR配信・ライブパフォーマンス対応。個人VTuberには規模が大きすぎる可能性あり</span>
+    </td>
+  </tr>
+
+  </tbody>
+  </table>
+  </div>
+</div>
+
+<!-- ===== 料金比較 ===== -->
+<div class="section" id="sec-price">
+  <div class="price-section">
+    <div class="price-section-title">💴 料金比較 ── 1時間 / 半日 / 1日</div>
+    <div class="price-subtabs">
+      <button class="price-tab active" onclick="showPriceTab(this,'ptab-hour')">⏱ 1時間あたり</button>
+      <button class="price-tab" onclick="showPriceTab(this,'ptab-half')">🕐 半日（4〜6時間）</button>
+      <button class="price-tab" onclick="showPriceTab(this,'ptab-day')">📅 1日（8時間）</button>
+    </div>
+    <div class="price-table-box">
+      <div class="price-note">⚠ 円換算は1KRW≒0.11円（2026年4月参考値）。「〜（概算）」は参考値です。利用前に必ず各スタジオへ確認してください。</div>
+
+      <div class="price-panel active" id="ptab-hour">
+        <table class="ptable">
+          <thead><tr><th>スタジオ名</th><th class="col-amt">1時間あたり（KRW）</th><th>円換算（参考）</th><th>条件</th><th>コスト感</th></tr></thead>
+          <tbody>
+            <tr class="rank-1">
+              <td>Mingle Studio（仁川）<br><small style="color:#888;font-weight:400">밍글 스튜디오</small></td>
+              <td><span class="amt amt-krw">₩120,000〜₩160,000</span><span class="amt-sub">1名₩120,000 / 2名₩160,000（20%OFF適用）<br>3〜4名は+₩80,000/名</span><div class="bar-wrap"><div class="bar" style="width:35px;"></div><span class="bar-label">安</span></div></td>
+              <td><span style="font-weight:700;color:#cd2e3a;">¥13,200〜¥17,600/h</span><br><span style="font-size:10px;color:#888;">日本Ninnin(¥17,600)と同水準</span></td>
+              <td>最低2時間〜 / 最大4名</td>
+              <td><span class="tag-cheap">最安・明確</span></td>
+            </tr>
+            <tr class="rank-2">
+              <td>V-llage Virtual Studio（ソウル）<br><small style="color:#888;font-weight:400">브이리지</small></td>
+              <td><span class="amt-req">要問い合わせ</span><span class="amt-sub">「国内最低価格」を謳う</span></td>
+              <td><span style="color:#888;">要確認</span></td>
+              <td>個人クリエイター向け</td>
+              <td><span class="tag-cheap">最低水準？</span></td>
+            </tr>
+            <tr class="rank-3">
+              <td>lumiflo（ルミフロ）</td>
+              <td><span class="amt-req">要問い合わせ</span><span class="amt-sub">Basic / フルパフォーマンス（UE）</span></td>
+              <td><span style="color:#888;">要確認</span></td>
+              <td>UEプロジェクト事前セットアップ必要</td>
+              <td><span class="tag-mid">中〜高</span></td>
+            </tr>
+            <tr>
+              <td>EMP Emotion Capture（江南）<br><small style="color:#888;font-weight:400">이엠피</small></td>
+              <td><span class="amt-req">要問い合わせ</span></td>
+              <td><span style="color:#888;">要確認</span></td>
+              <td>NC・넥슨等ゲーム会社プロ向け</td>
+              <td><span class="tag-mid">中〜高</span></td>
+            </tr>
+            <tr>
+              <td>V.SPACE（東大門）</td>
+              <td><span class="amt-req">要問い合わせ</span></td>
+              <td><span style="color:#888;">要確認</span></td>
+              <td>大型施設・法人向け</td>
+              <td><span class="tag-high">高</span></td>
+            </tr>
+            <tr>
+              <td>VA STUDIO HANAM（河南）</td>
+              <td><span class="amt-req">要問い合わせ（法人専用）</span></td>
+              <td><span style="color:#888;">要確認</span></td>
+              <td>映画・ドラマ・大型XR向け</td>
+              <td><span class="tag-high">高（法人）</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="price-panel" id="ptab-half">
+        <table class="ptable">
+          <thead><tr><th>スタジオ名</th><th class="col-amt">半日（4〜6時間）概算</th><th>円換算（参考）</th><th>条件・備考</th><th>コスト感</th></tr></thead>
+          <tbody>
+            <tr class="rank-1">
+              <td>Mingle Studio（仁川）<br><small style="color:#888;font-weight:400">1名・20%OFF × 4h</small></td>
+              <td><span class="amt amt-krw">₩480,000〜₩640,000</span><span class="amt-sub">₩120,000×4h（1名）〜₩160,000×4h（2名）</span><div class="bar-wrap"><div class="bar" style="width:30px;"></div><span class="bar-label">格安</span></div></td>
+              <td><span style="font-weight:700;color:#cd2e3a;">約¥52,800〜¥70,400</span><br><span style="font-size:10px;color:#888;">日本Ninnin 3h=¥52,800と同水準</span></td>
+              <td>最低2h〜 / 4h利用でこの金額</td>
+              <td><span class="tag-cheap">最安</span></td>
+            </tr>
+            <tr class="rank-2">
+              <td>Mingle Studio（仁川）<br><small style="color:#888;font-weight:400">ストリーミング6hパック</small></td>
+              <td><span class="amt amt-krw">₩2,000,000（6hフルパッケージ）</span><div class="bar-wrap"><div class="bar" style="width:90px;"></div><span class="bar-label">中〜高</span></div></td>
+              <td><span style="font-weight:700;color:#cd2e3a;">約¥220,000</span><br><span style="font-size:10px;color:#888;">日本Vtu!ショート(¥120,000)より高め</span></td>
+              <td>配信込みフルパッケージ</td>
+              <td><span class="tag-mid">中〜高</span></td>
+            </tr>
+            <tr>
+              <td>V-llage / lumiflo / EMP / V.SPACE</td>
+              <td><span class="amt-req">要問い合わせ</span></td>
+              <td><span style="color:#888;">要確認</span></td>
+              <td>各スタジオへ問い合わせ</td>
+              <td><span style="color:#aaa;">—</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="price-panel" id="ptab-day">
+        <table class="ptable">
+          <thead><tr><th>スタジオ名</th><th class="col-amt">1日（8時間）概算</th><th>円換算（参考）</th><th>条件・備考</th><th>コスト感</th></tr></thead>
+          <tbody>
+            <tr class="rank-1">
+              <td>Mingle Studio（仁川）<br><small style="color:#888;font-weight:400">1名・20%OFF × 8h</small></td>
+              <td><span class="amt amt-krw">₩960,000〜₩1,280,000</span><span class="amt-sub">₩120,000×8h（1名）〜₩160,000×8h（2名）</span><div class="bar-wrap"><div class="bar" style="width:45px;"></div><span class="bar-label">格安</span></div></td>
+              <td><span style="font-weight:700;color:#cd2e3a;">約¥105,600〜¥140,800</span><br><span style="font-size:10px;color:#888;">日本の1/3〜1/4程度</span></td>
+              <td>最大4名 / 8h想定</td>
+              <td><span class="tag-cheap">格安</span></td>
+            </tr>
+            <tr class="rank-2">
+              <td>V-llage Virtual Studio（ソウル）</td>
+              <td><span class="amt-req">要問い合わせ</span><span class="amt-sub">「国内最低価格」実績・後補正無料A/S</span></td>
+              <td><span style="color:#888;">要確認</span></td>
+              <td>アクター手配も対応</td>
+              <td><span class="tag-cheap">低水準？</span></td>
+            </tr>
+            <tr>
+              <td>lumiflo / EMP / V.SPACE / VA STUDIO</td>
+              <td><span class="amt-req">要問い合わせ</span></td>
+              <td><span style="color:#888;">要確認</span></td>
+              <td>各スタジオへ問い合わせ</td>
+              <td><span style="color:#aaa;">—</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 選び方ガイド ===== -->
+<div class="section" id="sec-guide">
+  <div style="padding: 20px 28px 40px;">
+  <div class="guide" style="margin:0;">
+    <div class="guide-header">💡 韓国スタジオ選び方ガイド / 日本との比較</div>
+    <div class="guide-grid">
+
+      <div class="guide-card">
+        <div class="guide-card-title"><span class="icon" style="background:#cd2e3a;"></span>🏆 コスパで選ぶなら</div>
+        <p>
+          <b>第1位：Mingle Studio（仁川）</b><br>
+          料金が明確で唯一比較しやすい。<br>
+          1名₩120,000/h（≒¥13,200）は日本最安のNinnin Studio（¥17,600/h）より安い。英語対応あり。<br><br>
+          <b>第2位：V-llage Virtual Studio（ソウル）</b><br>
+          「国内最低価格」を謳う。詳細は要問い合わせだが安価な可能性。
+        </p>
+      </div>
+
+      <div class="guide-card">
+        <div class="guide-card-title"><span class="icon" style="background:#003478;"></span>🎯 VTuber用途で選ぶなら</div>
+        <p>
+          <b>バーチャルライブ配信：</b><br>
+          → V-llage：バーチャルライブコンサート実績豊富<br>
+          → Mingle：ストリーミング6hパック₩2,000,000<br><br>
+          <b>MV・アニメ収録：</b><br>
+          → lumiflo：UEフルパフォーマンスキャプチャー特化<br>
+          → EMP：ゲーム会社出身アニメーターによる高品質モーション<br><br>
+          <b>大型ライブイベント：</b><br>
+          → V.SPACE：300名収容・XR対応・東大門
+        </p>
+      </div>
+
+      <div class="guide-card">
+        <div class="guide-card-title"><span class="icon" style="background:#009432;"></span>🗾 日本との料金比較</div>
+        <p>
+          <b>1名 1h あたりの比較：</b><br>
+          🇰🇷 Mingle Studio：<b>¥13,200</b><br>
+          🇯🇵 Ninnin Studio：<b>¥17,600</b><br>
+          🇯🇵 ライブカートゥーン：<b>¥38,500〜</b>（スタッフ込み）<br><br>
+          <b>→ 韓国は日本より概ね2〜3割安い</b><br><br>
+          ただし日本からの遠征は<br>
+          往復交通費（¥50,000〜）＋宿泊費がかかるため<br>
+          韓国在住・韓国旅行と合わせての利用が現実的。
+        </p>
+      </div>
+
+      <div class="guide-card">
+        <div class="guide-card-title"><span class="icon" style="background:#6b21a8;"></span>🔧 機材レベル比較</div>
+        <p>
+          <b>最新・高スペック：</b><br>
+          • lumiflo：<b>OptiTrack PrimeX22</b>（最新ミドルレンジ・2.2MP 360fps）<br>
+          • Mingle Studio：OptiTrack 28〜30台<br><br>
+          <b>プロ向け：</b><br>
+          • EMP：OptiTrack高エンド（世代詳細不明）<br>
+          • VA STUDIO HANAM：LEDウォール特化<br><br>
+          lumifloのPrimeX22は日本の多くのスタジオが使うPrime17Wより1世代新しい。日本でPrimeX22を使うのはスパイス等の上位スタジオのみ。
+        </p>
+      </div>
+
+      <div class="guide-card">
+        <div class="guide-card-title"><span class="icon" style="background:#f59e0b;"></span>⚠ 利用前の注意点</div>
+        <p>
+          <b>言語：</b> Mingle Studioは英語対応あり。他は韓国語が基本。DeepL・Google翻訳を活用しながら問い合わせを。<br><br>
+          <b>モデルデータ互換性：</b> 日本はVRM・UnityPackage中心、韓国はFBX・BVH主流。事前確認必要。<br><br>
+          <b>スーツサイズ：</b> 小柄なサイズ対応か事前確認を。<br><br>
+          <b>決済：</b> 韓国ウォン（KRW）請求。クレカ対応か確認を。<br><br>
+          <b>予約タイミング：</b> Mingleは2週間前推奨。
+        </p>
+      </div>
+
+      <div class="guide-card" style="background:#fff0f0; border-left: 4px solid #cd2e3a;">
+        <div class="guide-card-title"><span class="icon" style="background:#cd2e3a;"></span>🎯 Re:Arise 向けおすすめ</div>
+        <p>
+          <b style="color:#cd2e3a;">韓国で2人収録コスパ重視なら</b><br><br>
+          🥇 <b>Mingle Studio（仁川）</b><br>
+          　2名₩160,000/h（≒¥17,600/h）・料金明確<br>
+          　英語対応・フェイシャル対応・最大4名<br>
+          　※仁川はソウルから地下鉄40分程度<br><br>
+          🥈 <b>V-llage Virtual Studio（ソウル）</b><br>
+          　最低価格・バーチャルライブ実績あり<br><br>
+          💡 <b>lumiflo</b><br>
+          　PrimeX22（最新）・フェイシャル・指・UE対応<br>
+          　バーチャルアイドル特化で親和性高い
+        </p>
+      </div>
+
+    </div>
+  </div>
+  </div>
+</div>
+
+<div class="footer">
+  <strong>注意事項</strong><br>
+  • 料金情報は各スタジオの公式サイト・検索結果より収集（2026年4月時点）。予告なく変更される場合があります。利用前に必ず各スタジオへ直接お問い合わせください。<br>
+  • 円換算は1KRW≒0.11円での参考値です。実際の為替レートをご確認ください。<br>
+  • V.SPACE（www.v-space.kr）はe-スポーツ・放送専用スタジオで、VTuber向けMoCap専用ではない場合があります。利用前にご確認ください。<br>
+  • 「—」は情報が確認できなかった項目です。
+</div>
+
+<script>
+  function showSection(btn, secId) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.top-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById(secId).classList.add('active');
+    btn.classList.add('active');
+  }
+  function showPriceTab(btn, tabId) {
+    document.querySelectorAll('.price-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.price-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
